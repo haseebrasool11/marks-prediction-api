@@ -1,9 +1,6 @@
-"""
-Ek hi project mein teeno cheezein:
-1. MLflow  - model train karke tajurba record karna
-2. FastAPI - model ko API banana
-3. Docker  - is poori app ko dabbe mein band karna (Dockerfile alag file hai)
-"""
+# marks prediction wala chhota project
+# model train karke FastAPI se API banayi hai, MLflow mein result record hota hai
+# Docker ke liye alag Dockerfile hai
 import mlflow
 import numpy as np
 from fastapi import FastAPI
@@ -12,7 +9,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error
 
-# ---------- 1. Model train karein aur MLflow mein record karein ----------
+# pehle model train karo aur MLflow mein record karo
 np.random.seed(42)
 hours = np.random.uniform(1, 10, 200)
 attendance = np.random.uniform(40, 100, 200)
@@ -33,7 +30,7 @@ with mlflow.start_run(run_name="random-forest-200"):
     mlflow.log_metric("mae", mae)
     print(f"Model train ho gaya, MAE: {mae:.2f} (MLflow mein record)")
 
-# ---------- 2. FastAPI se model ko API banayein ----------
+# ab FastAPI wali API
 app = FastAPI(title="Haseeb Marks Prediction API")
 
 class Student(BaseModel):
